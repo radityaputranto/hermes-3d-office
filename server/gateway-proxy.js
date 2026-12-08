@@ -316,6 +316,7 @@ function createGatewayProxy(options) {
           url: upstreamUrl,
           token: upstreamToken,
           handshakeTimeoutMs: upstreamHandshakeTimeoutMs,
+          hostHeader: "localhost",
           log,
           logError,
         });

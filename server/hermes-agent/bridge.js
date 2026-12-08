@@ -217,6 +217,7 @@ function createHermesAgentUpstream(options) {
     url,
     token,
     handshakeTimeoutMs,
+    hostHeader = "",
     log = () => {},
     logError = () => {},
   } = options || {};
@@ -226,7 +227,7 @@ function createHermesAgentUpstream(options) {
 
   let client;
   try {
-    client = new HermesAgentJsonRpcClient({ url, token, handshakeTimeoutMs, log });
+    client = new HermesAgentJsonRpcClient({ url, token, handshakeTimeoutMs, hostHeader, log });
   } catch (err) {
     // Defer so the caller can attach listeners before the failure lands.
     setImmediate(() => upstream.emit("error", err));

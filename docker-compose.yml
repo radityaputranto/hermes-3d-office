@@ -1,0 +1,13 @@
+services:
+  hermes3d:
+    build:
+      context: .
+      dockerfile: Dockerfile.local
+    image: hermes3d:local
+    container_name: hermes3d
+    restart: unless-stopped
+    network_mode: host
+    env_file: .env
+    volumes:
+      - ./data/studio:/root/.hermes/hermes3d
+    mem_limit: 768m
